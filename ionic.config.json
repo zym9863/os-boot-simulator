@@ -1,0 +1,7 @@
+{
+  "name": "OS Boot Simulator",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
