@@ -16,7 +16,8 @@
           <div class="pulse-ring"></div>
         </div>
         <div v-else class="default-spinner">
-          <ion-spinner :name="spinnerName"></ion-spinner>
+          <!-- 直接使用已受限的 props.spinnerName，满足 TS 对联合类型的校验 -->
+          <ion-spinner :name="props.spinnerName"></ion-spinner>
         </div>
       </div>
 
@@ -36,22 +37,34 @@
 <script setup lang="ts">
 import { IonSpinner, IonProgressBar } from '@ionic/vue';
 
+// 将 ion-spinner 的 name 严格限制为 Ionic 支持的联合类型
+type IonSpinnerName =
+  | 'crescent'
+  | 'dots'
+  | 'bubbles'
+  | 'circles'
+  | 'circular'
+  | 'lines'
+  | 'lines-small'
+  | 'lines-sharp'
+  | 'lines-sharp-small';
+
 interface Props {
   type?: 'default' | 'dots' | 'circle' | 'pulse';
   message?: string;
   showDots?: boolean;
   progress?: number;
   fullscreen?: boolean;
-  spinnerName?: string;
+  spinnerName?: IonSpinnerName; // 修正：从 string 改为受限联合类型
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   type: 'default',
   message: '',
   showDots: true,
   progress: undefined,
   fullscreen: false,
-  spinnerName: 'crescent'
+  spinnerName: 'crescent' as IonSpinnerName,
 });
 </script>
 

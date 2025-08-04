@@ -243,7 +243,7 @@ const autoCompleteCommand = () => {
 };
 
 // 光标闪烁
-let cursorInterval: number;
+let cursorInterval: ReturnType<typeof setInterval>;
 
 onMounted(() => {
   focusInput();
