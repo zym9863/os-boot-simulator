@@ -1,4 +1,5 @@
 # OS引导模拟器
+[English](./README_EN.md) | [中文](./README.md)
 
 一个基于 Ionic + Vue 3 + TypeScript 的交互式操作系统引导过程学习工具。
 
